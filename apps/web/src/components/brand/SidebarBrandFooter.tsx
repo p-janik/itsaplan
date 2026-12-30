@@ -75,6 +75,17 @@ export default function SidebarBrandFooter() {
     </div>
   );
 
+  const source = (
+    <a
+      href="https://github.com/p-janik/itsaplan/tree/v2.2.0-attachments.1"
+      target="_blank"
+      rel="noreferrer"
+      className="text-xs underline group-data-[collapsible=icon]:hidden"
+    >
+      Source
+    </a>
+  );
+
   // Without the owner's release data there is nothing to open, so the name and version
   // stay plain text for everyone else.
   if (!status) {
@@ -82,6 +93,7 @@ export default function SidebarBrandFooter() {
       <div className={layout}>
         {mark}
         {content}
+        {source}
       </div>
     );
   }
@@ -97,6 +109,7 @@ export default function SidebarBrandFooter() {
         >
           {content}
         </button>
+        {source}
       </div>
       {showUpdates && <ReleaseHistory status={status} onClose={() => setShowUpdates(false)} />}
     </>

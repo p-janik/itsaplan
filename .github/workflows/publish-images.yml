@@ -1,6 +1,6 @@
 name: Publish images
 
-# Builds the four service images and pushes them to GHCR, one manifest per service
+# Builds the API and web images and pushes them to GHCR, one manifest per service
 # covering amd64 and arm64. Called by release.yml once a release is tagged; the
 # manual trigger republishes an existing tag.
 #
@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [api, worker, bot, web]
+        service: [api, web]
         platform:
           - arch: amd64
             runner: ubuntu-24.04
@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [api, worker, bot, web]
+        service: [api, web]
     steps:
       - uses: actions/checkout@v7
         with:
